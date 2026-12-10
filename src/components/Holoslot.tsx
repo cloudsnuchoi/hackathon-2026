@@ -89,8 +89,8 @@ export default function Holoslot() {
     <div className="relative z-10 min-h-screen px-3 py-4 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h1 className="title text-3xl sm:text-5xl font-black tracking-tight">HOLOSLOT</h1>
-          <p className="text-xs sm:text-sm opacity-80">Christmas Builder Relic Machine 🎅</p>
+          <h1 className="title text-5xl sm:text-7xl">HOLOSLOT</h1>
+          <p className="subtitle">Christmas in Neon City</p>
         </div>
         <div className="flex items-center gap-2">
           <span className="glass rounded-full px-3 py-1.5 text-xs font-semibold">🟢 {live} builder{live > 1 ? "s" : ""} spinning live</span>
@@ -141,7 +141,7 @@ export default function Holoslot() {
         </section>
 
         <section className="glass panel p-3">
-          <h2 className="font-bold mb-2 flex items-center justify-between">🏆 Global Leaderboard <span className="text-[10px] opacity-60">LIVE</span></h2>
+          <h2 className="display text-xl mb-2 flex items-center justify-between">🏆 Global Leaderboard <span className="text-[10px] opacity-60">LIVE</span></h2>
           <ol className="space-y-1 max-h-[70vh] overflow-auto pr-1">
             {board.length === 0 && <li className="text-xs opacity-60">No relics yet — be the first!</li>}
             {board.map((c, i) => (

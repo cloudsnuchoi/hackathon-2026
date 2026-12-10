@@ -12,9 +12,10 @@ export default function Village() {
   const props = useMemo<Prop[]>(() => {
     const r = rng(42);
     const out: Prop[] = [];
-    for (let i = 0; i < 34; i++) out.push({ x: r() * 100, y: r() * 100, e: "🎄", s: 2 + r() * 2.2 });
+    for (let i = 0; i < 22; i++) out.push({ x: r() * 100, y: r() * 100, e: "🎄", s: 2 + r() * 2.2 });
+    for (let i = 0; i < 20; i++) out.push({ x: r() * 100, y: r() * 100, e: "🌴", s: 2.6 + r() * 2.4 });
     const houses = [[22, 30], [70, 22], [30, 75], [78, 70], [50, 50]];
-    houses.forEach(([x, y], i) => out.push({ x, y, e: i === 4 ? "⛪" : "🏠", s: 4.2 }));
+    houses.forEach(([x, y], i) => out.push({ x: x + (i === 4 ? 8 : 0), y: y + (i === 4 ? 8 : 0), e: ["🏨", "🏩", "🏠", "🏪", "🎡"][i], s: 4.4 }));
     for (let i = 0; i < 10; i++) out.push({ x: r() * 100, y: r() * 100, e: "🎁", s: 1.4 });
     for (let i = 0; i < 6; i++) out.push({ x: r() * 100, y: r() * 100, e: "🏮", s: 1.5 });
     return out.sort((a, b) => a.x + a.y - (b.x + b.y));
@@ -55,14 +56,20 @@ export default function Village() {
       <div className="sky" />
       <div className="aurora" />
       <div className="stars" />
+      <div className="sun" />
+      <div className="skyline" />
+      <div className="haze" />
       <div className="iso-wrap" style={{ transform: `translate(-50%,-50%) rotateX(${58 - tilt.y * 6}deg) rotateZ(${-45 + tilt.x * 8}deg)` }}>
         <div className="ground">
           <div className="path path-a" />
           <div className="path path-b" />
           <div className="pond" />
+          {["🚗", "🚓", "🏎️", "🛻"].map((c, i) => (
+            <div key={c} className={`sprite car car-${i}`} style={{ transform: `${up} translateY(-40%)` }}><span>{c}</span><i className="shadow" /></div>
+          ))}
           {props.map((p, i) => (
             <div key={i} className="sprite" style={{ left: `${p.x}%`, top: `${p.y}%`, fontSize: `${p.s}rem`, transform: `${up} translateY(-40%)` }}>
-              <span className={p.e === "🏮" ? "glow" : p.e === "🎄" ? "tree" : ""}>{p.e}</span>
+              <span className={p.e === "🏮" ? "glow" : p.e === "🎄" || p.e === "🌴" ? "tree" : ""}>{p.e}</span>
               <i className="shadow" />
             </div>
           ))}

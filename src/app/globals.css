@@ -95,3 +95,75 @@ html, body { background: #07090d; color: var(--foreground); font-family: var(--f
 .mythic .holo { opacity: .65; }
 .common .holo { opacity: .18; }
 .glare { position: absolute; inset: 0; border-radius: 18px; pointer-events: none; background: radial-gradient(circle at var(--px) var(--py), #ffffff55, transparent 45%); mix-blend-mode: overlay; }
+
+/* ================= Neon sunset city art direction ================= */
+@theme inline { --font-display: var(--font-display); }
+:root { --pink: #ff3d9a; --orange: #ff9a3d; --violet: #7b2ff7; --cyan: #2de2e6; --night: #1a0b2e; }
+html, body { background: var(--night); }
+.display { font-family: var(--font-display), Impact, sans-serif; text-transform: uppercase; letter-spacing: .04em; font-weight: 400; }
+
+.sky { background: linear-gradient(180deg, #1a0b2e 0%, #43127a 22%, #b0308f 42%, #ff4f8b 56%, #ff9a56 68%, #ffd58a 78%, #ffd58a 100%); }
+.aurora { display: none; }
+.stars { opacity: .5; mask: linear-gradient(#000, transparent 35%); }
+.sun { position: absolute; left: 50%; top: 20%; width: min(46vw, 420px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+  background: linear-gradient(180deg, #fff3a8 0%, #ffb347 40%, #ff3d9a 100%);
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 7%, #000 7% 9%, transparent 9% 10.5%), linear-gradient(#000 0 45%, transparent 45%);
+  mask: linear-gradient(180deg, #000 0 48%, transparent 48% 50%, #000 50% 58%, transparent 58% 61%, #000 61% 68%, transparent 68% 72%, #000 72% 78%, transparent 78% 83%, #000 83% 88%, transparent 88% 94%, #000 94%);
+  box-shadow: 0 0 120px #ff7ab8; filter: drop-shadow(0 0 60px #ff8a5c); animation: sunpulse 6s ease-in-out infinite; }
+@keyframes sunpulse { 50% { filter: drop-shadow(0 0 90px #ffb26b); } }
+.skyline { position: absolute; left: 0; right: 0; top: 30%; height: 22%; background: linear-gradient(180deg, #2a0f4d, #3d1466);
+  clip-path: polygon(0 100%, 0 60%, 4% 60%, 4% 35%, 8% 35%, 8% 55%, 12% 55%, 12% 20%, 15% 20%, 15% 48%, 20% 48%, 20% 62%, 25% 62%, 25% 30%, 27% 30%, 27% 10%, 30% 10%, 30% 44%, 36% 44%, 36% 66%, 42% 66%, 42% 38%, 46% 38%, 46% 58%, 54% 58%, 54% 28%, 57% 28%, 57% 50%, 62% 50%, 62% 15%, 66% 15%, 66% 46%, 72% 46%, 72% 64%, 78% 64%, 78% 32%, 82% 32%, 82% 54%, 88% 54%, 88% 24%, 91% 24%, 91% 58%, 96% 58%, 96% 40%, 100% 40%, 100% 100%); }
+.skyline::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffd58a 1px, transparent 1.6px), radial-gradient(#2de2e6 1px, transparent 1.6px); background-size: 14px 18px, 22px 26px; background-position: 0 0, 7px 9px; opacity: .55; animation: flick 3s infinite; }
+.haze { position: absolute; left: 0; right: 0; top: 40%; height: 22%; background: linear-gradient(180deg, transparent, #ff7ab855 50%, transparent); filter: blur(12px); }
+.iso-wrap { top: 70%; }
+.ground { background: radial-gradient(circle at 50% 50%, #fff3f8 0%, #ffd0e4 40%, #e59ad6 70%, #7b3fa8 100%); box-shadow: 0 0 140px #ff3d9a88, inset 0 0 80px #ffffff88; border: 3px solid #2de2e6aa; }
+.ground::after { background-image: linear-gradient(#ff3d9a33 1px, transparent 1px), linear-gradient(90deg, #ff3d9a33 1px, transparent 1px); }
+.path { background: #2a2140; filter: none; border-radius: 0; box-shadow: 0 0 0 2px #ffffff55; }
+.path-a { background-image: repeating-linear-gradient(90deg, #ffd23f 0 3%, transparent 3% 6%); background-size: 100% 6%; background-position: center; background-repeat: no-repeat; background-color: #2a2140; }
+.path-b { background-image: repeating-linear-gradient(180deg, #ffd23f 0 3%, transparent 3% 6%); background-size: 6% 100%; background-position: center; background-repeat: no-repeat; background-color: #2a2140; }
+.pond { background: radial-gradient(#b5fbff, #2de2e6); box-shadow: inset 0 0 12px #fff, 0 0 30px #2de2e6; }
+.car { font-size: 2rem; z-index: 3; }
+.car-0 { top: 49%; animation: driveX 14s linear infinite; }
+.car-1 { top: 51%; animation: driveX 9s linear infinite reverse; }
+.car-2 { left: 49%; animation: driveY 11s linear infinite; }
+.car-3 { left: 51%; animation: driveY 17s linear infinite reverse; }
+@keyframes driveX { from { left: -4%; } to { left: 104%; } }
+@keyframes driveY { from { top: -4%; } to { top: 104%; } }
+.vignette { background: radial-gradient(ellipse at 50% 50%, transparent 45%, #1a0b2ecc 100%), linear-gradient(180deg, transparent 80%, #1a0b2e 100%); }
+.snow span { box-shadow: 0 0 6px #ffd0e4; }
+
+.glass { background: #1a0b2ecc; border: 1.5px solid #ff3d9a88; box-shadow: 0 0 0 1px #2de2e633, 0 10px 40px #0009, 0 0 28px #ff3d9a33; }
+.panel { border-radius: 14px; }
+.title { font-family: var(--font-display), Impact, sans-serif; font-weight: 400; font-style: italic; letter-spacing: .02em; line-height: .95; transform: skewX(-6deg);
+  background: linear-gradient(180deg, #fff3a8 0%, #ffb347 35%, #ff3d9a 70%, #7b2ff7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; animation: none;
+  -webkit-text-stroke: 1.5px #fff; filter: drop-shadow(3px 4px 0 #1a0b2e) drop-shadow(0 0 24px #ff3d9a); padding-right: .15em; }
+.subtitle { font-family: var(--font-script), cursive; font-size: 1.6rem; line-height: 1; color: #2de2e6; text-shadow: 0 0 12px #2de2e6, 2px 2px 0 #1a0b2e; transform: rotate(-4deg) translate(1.2rem, -.5rem); }
+@media (min-width: 640px) { .subtitle { font-size: 2.2rem; } }
+.input { background: #ffffff12; border: 1.5px solid #ffffff33; border-radius: 8px; }
+.input:focus { border-color: var(--cyan); box-shadow: 0 0 12px #2de2e666; }
+.input option { background: #1a0b2e; }
+.pill { font-family: var(--font-display), sans-serif; text-transform: uppercase; letter-spacing: .06em; font-weight: 400; font-size: .85rem; border-radius: 6px; transform: skewX(-8deg); }
+.pill-on { background: linear-gradient(135deg, #ff3d9a, #ff9a3d); color: #fff; box-shadow: 0 0 18px #ff3d9a99; text-shadow: 1px 1px 0 #0006; }
+.machine { background: linear-gradient(180deg, #43127a, #1a0b2e); border: 2px solid #2de2e6; box-shadow: inset 0 0 24px #000a, 0 0 26px #2de2e666, 0 0 60px #ff3d9a44; border-radius: 12px; }
+.lights { background-image: radial-gradient(circle, #ff3d9a 2px, transparent 3px); opacity: .9; }
+.reel { border-radius: 8px; background: linear-gradient(180deg, #ffd0e4, #fff 45%, #ffc2a8); }
+.result-text { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: 1.3rem; letter-spacing: .06em; text-shadow: 0 0 14px currentColor; }
+.res-mythic { box-shadow: 0 0 50px #ffd23f, 0 0 100px #ff3d9a, inset 0 0 20px #0009; }
+.res-mythic .result-text { color: #ffd23f; } .res-rare .result-text { color: #2de2e6; } .res-common .result-text { color: #ffd0e4; }
+.lever { font-family: var(--font-display), Impact, sans-serif; font-weight: 400; font-size: 1.6rem; font-style: italic; letter-spacing: .05em; color: #fff; border-radius: 10px; text-shadow: 2px 2px 0 #7a0f4a;
+  background: linear-gradient(180deg, #ff9a3d, #ff3d9a 60%, #c2187a); box-shadow: 0 6px 0 #7a0f4a, 0 12px 40px #ff3d9a88; border: 2px solid #fff; }
+.lever:active:not(:disabled) { box-shadow: 0 1px 0 #7a0f4a; }
+.row { border-radius: 6px; }
+.row:hover, .row-on { background: linear-gradient(90deg, #ff3d9a44, transparent); }
+.r-mythic { color: #ffd23f; } .r-rare { color: #2de2e6; } .r-common { color: #ffd0e4; }
+.toast { font-family: var(--font-display), sans-serif; font-weight: 400; letter-spacing: .04em; color: #fff; background: linear-gradient(90deg, #ff3d9a, #ff9a3d); box-shadow: 0 0 40px #ff3d9a; border: 2px solid #fff; }
+.relic { border-radius: 14px; border-width: 3px; }
+.relic-bg, .holo, .glare { border-radius: 11px; }
+.relic-bg { background: linear-gradient(180deg, #43127a, #b0308f 55%, #ff9a56 130%); }
+.mythic .relic-bg { background: linear-gradient(180deg, #2a0f4d, #ff3d9a 60%, #ffd23f 120%); }
+.rare .relic-bg { background: linear-gradient(180deg, #0d2b4d, #7b2ff7 70%, #2de2e6 130%); }
+.badge { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: .85rem; border-radius: 4px; transform: skewX(-8deg); }
+.badge-rare { background: #2de2e6; } .badge-common { background: #ffd0e4; }
+.score { font-family: var(--font-display), sans-serif; font-weight: 400; font-size: 2rem; font-style: italic; }
+.relic-meta { background: #1a0b2ecc; border: 1px solid #ffffff33; border-radius: 8px; }
+.relic-meta .font-bold { font-family: var(--font-display), sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; font-size: 1.35rem; }
