@@ -16,7 +16,7 @@ const anton = Anton({ variable: "--font-display", weight: "400", subsets: ["lati
 const script = Yellowtail({ variable: "--font-script", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "HOLOSLOT — Christmas Builder Relic Machine",
+  title: "GRAND SLOT XMAS — Christmas Slot Machine in Neon City",
   description: "Pull the lever, mint a holographic Christmas relic card, climb the live global leaderboard.",
 };
 

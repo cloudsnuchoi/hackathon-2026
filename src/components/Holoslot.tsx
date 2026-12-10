@@ -111,7 +111,7 @@ export default function Holoslot() {
       )}
       <header className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h1 className="title text-5xl sm:text-7xl">HOLOSLOT</h1>
+          <h1 className="title text-4xl sm:text-6xl">GRAND SLOT <span className="xmas">XMAS</span></h1>
           <p className="subtitle">Christmas in Neon City</p>
         </div>
         <div className="flex items-center gap-2">

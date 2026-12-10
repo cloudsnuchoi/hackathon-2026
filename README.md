@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GRAND SLOT XMAS 🎰🎄
 
-## Getting Started
+A Christmas slot machine set in a living, isometric neon-sunset city. Pull the lever, mint an animated 2.5D holographic relic card, tilt and share it, and climb a real-time global leaderboard.
 
-First, run the development server:
+Built for Supabase Builder Day (Seoul).
 
+- **Live:** https://hackathon-2026-olive.vercel.app
+- **Stack:** Next.js (App Router) · Tailwind CSS · Supabase Postgres + Realtime · Vercel
+
+## How Supabase is used
+- **Postgres function `hk_pull_slot`** rolls the reels, rarity and score server-side (`security definer`), so scores cannot be forged from the browser. The table only allows public reads.
+- **Realtime `postgres_changes`** streams new pulls into the leaderboard live.
+- **Realtime Presence** powers the "builders spinning live" counter.
+
+## Features
+- 3-reel slot: MYTHIC (3 match, 900–999) · RARE (2 match, 500–799) · COMMON (100–499)
+- Procedural SVG relic generated from seed, material, aura and rarity
+- Pure CSS 3D card tilt, holo foil, reveal flip, confetti — no 3D libraries
+- Synthesized afro-house carol loop and sound effects via Web Audio — no audio files
+- Share links: `/?card=<id>`
+
+## Run locally
 ```bash
+cp .env.example .env.local   # fill in your Supabase URL and publishable key
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
