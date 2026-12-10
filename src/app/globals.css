@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+:root { --background: #07090d; --foreground: #eef4ff; }
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+html, body { background: #07090d; color: var(--foreground); font-family: var(--font-geist-sans), system-ui, sans-serif; overflow-x: hidden; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ---------- Village (isometric Sims-like) ---------- */
+.village-root { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; perspective: 1400px; }
+.sky { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, #1b2550 0%, #0b1026 45%, #05060c 100%); }
+.aurora { position: absolute; inset: -20% -10% 50% -10%; background: conic-gradient(from 200deg at 50% 60%, transparent, #38f5b044, #7c5cff33, transparent 40%); filter: blur(40px); animation: aur 14s ease-in-out infinite alternate; }
+@keyframes aur { to { transform: translateX(8%) skewX(-8deg); opacity: .7; } }
+.stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 15%, #fff, transparent), radial-gradient(1px 1px at 85% 30%, #fff, transparent), radial-gradient(1px 1px at 55% 5%, #fff, transparent), radial-gradient(1px 1px at 20% 35%, #cde, transparent); opacity: .7; }
+.iso-wrap { position: absolute; left: 50%; top: 62%; width: min(140vw, 1500px); aspect-ratio: 1; transform-style: preserve-3d; transition: transform .6s ease-out; }
+.ground { position: absolute; inset: 0; transform-style: preserve-3d; border-radius: 28px;
+  background: radial-gradient(circle at 50% 50%, #f4f8ff 0%, #dce8f7 45%, #b9cbe2 75%, #7f93b3 100%);
+  box-shadow: 0 0 120px #7cc4ff55, inset 0 0 80px #ffffff88; }
+.ground::after { content: ""; position: absolute; inset: 0; border-radius: 28px; background-image: linear-gradient(#ffffff22 1px, transparent 1px), linear-gradient(90deg, #ffffff22 1px, transparent 1px); background-size: 5% 5%; }
+.path { position: absolute; background: #c6a98a88; border-radius: 999px; filter: blur(1px); }
+.path-a { left: 0; right: 0; top: 48%; height: 4%; }
+.path-b { top: 0; bottom: 0; left: 48%; width: 4%; }
+.pond { position: absolute; left: 60%; top: 35%; width: 14%; height: 10%; border-radius: 50%; background: radial-gradient(#bfe9ff, #7fb6e6); box-shadow: inset 0 0 12px #fff; }
+.sprite { position: absolute; transform-style: preserve-3d; transform-origin: 50% 100%; line-height: 1; margin-left: -0.5em; margin-top: -1em; }
+.sprite > span { display: inline-block; filter: drop-shadow(0 6px 4px #0005); }
+.sprite .shadow { position: absolute; left: 10%; right: 10%; bottom: -4px; height: 6px; border-radius: 50%; background: #0003; filter: blur(2px); }
+.tree { animation: sway 5s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes sway { 50% { transform: rotate(2deg); } }
+.glow { filter: drop-shadow(0 0 10px #ffb84d) !important; animation: flick 2.2s infinite; }
+@keyframes flick { 50% { opacity: .8; } }
+.npc { z-index: 2; font-size: 1.9rem; }
+.walk { animation: bob .5s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -4px; } }
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 40%, #05060ccc 100%); }
+.snow { position: absolute; inset: 0; }
+.snow span { position: absolute; top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes fall { to { transform: translate(var(--drift), 110vh); } }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* ---------- UI ---------- */
+.glass { background: #0b1020b8; border: 1px solid #ffffff22; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 30px #0008; }
+.panel { border-radius: 20px; }
+.title { background: linear-gradient(90deg, #fff, #ffd66b, #34d399, #ff3d5a, #fff); background-size: 300%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; text-shadow: 0 0 30px #ffd66b33; }
+@keyframes shine { to { background-position: 300% 0; } }
+.input { width: 100%; background: #ffffff10; border: 1px solid #ffffff26; border-radius: 12px; padding: .55rem .75rem; color: #fff; font-size: 16px; outline: none; }
+.input:focus { border-color: #34d399; }
+.input option { background: #0b1020; }
+.pill { flex: 1; padding: .45rem .3rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid #ffffff26; background: #ffffff0d; transition: .15s; }
+.pill-on { background: linear-gradient(135deg, #34d399, #0ea5e9); color: #04110b; border-color: transparent; box-shadow: 0 0 16px #34d39966; }
+.machine { position: relative; border-radius: 18px; padding: 16px 10px 12px; background: linear-gradient(180deg, #7a0f1f, #3b0710); border: 2px solid #ffd66b88; box-shadow: inset 0 0 20px #0009, 0 0 24px #ff3d5a44; }
+.lights { position: absolute; inset: 4px; border-radius: 14px; background-image: radial-gradient(circle, #ffd66b 2px, transparent 3px); background-size: 16px 16px; background-position: 0 0; opacity: .5; animation: blink 1s steps(2) infinite; pointer-events: none; mask: linear-gradient(#000 0 8px, transparent 8px calc(100% - 8px), #000 calc(100% - 8px)); }
+@keyframes blink { 50% { background-position: 8px 0; } }
+.reel { width: 74px; height: 84px; display: grid; place-items: center; font-size: 2.6rem; border-radius: 12px; background: linear-gradient(180deg, #dfe8f5, #fff 45%, #c8d4e6); box-shadow: inset 0 6px 10px #0004, inset 0 -6px 10px #0003; overflow: hidden; }
+.reel.spin { animation: spinblur .12s linear infinite; }
+@keyframes spinblur { 0% { transform: translateY(-6px); filter: blur(2px); } 100% { transform: translateY(6px); filter: blur(2px); } }
+.reel.land { animation: land .35s cubic-bezier(.3,1.6,.5,1); }
+@keyframes land { from { transform: translateY(-14px); } }
+.result-text { text-align: center; margin-top: 8px; font-weight: 900; letter-spacing: .05em; }
+.res-mythic { box-shadow: 0 0 40px #ffd66b, inset 0 0 20px #0009; animation: jack .6s ease-in-out 3; }
+.res-mythic .result-text { color: #ffd66b; }
+.res-rare .result-text { color: #34d399; }
+.res-common .result-text { color: #9fd8ff; }
+@keyframes jack { 50% { transform: scale(1.04); } }
+.lever { width: 100%; padding: 1rem; border-radius: 16px; font-weight: 900; font-size: 1.15rem; letter-spacing: .04em; color: #2a1600; background: linear-gradient(180deg, #ffe58a, #ffb020); box-shadow: 0 6px 0 #a15c00, 0 10px 30px #ffb02066; transition: transform .08s; }
+.lever:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #a15c00; }
+.lever:disabled { filter: grayscale(.4); }
+.row { width: 100%; display: flex; align-items: center; gap: .5rem; padding: .45rem .5rem; border-radius: 10px; font-size: .85rem; transition: .15s; }
+.row:hover, .row-on { background: #ffffff14; }
+.flash { animation: flash 2.4s ease-out; }
+@keyframes flash { 0% { background: #ffd66b88; } 100% { background: transparent; } }
+.r-mythic { color: #ffd66b; } .r-rare { color: #34d399; } .r-common { color: #9fd8ff; }
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; padding: .7rem 1.2rem; border-radius: 999px; font-weight: 800; color: #2a1600; background: linear-gradient(90deg, #ffe58a, #ffb020); box-shadow: 0 0 40px #ffd66b; animation: drop .4s; }
+@keyframes drop { from { transform: translate(-50%, -30px); opacity: 0; } }
+
+/* ---------- Relic card ---------- */
+.card-persp { perspective: 1000px; }
+.relic { position: relative; width: min(78vw, 320px); aspect-ratio: 5/7; border-radius: 20px; transform-style: preserve-3d; transition: transform .12s ease-out; border: 2px solid var(--ring); box-shadow: 0 0 40px color-mix(in srgb, var(--ring) 50%, transparent), 0 30px 60px #000a; }
+.relic-bg { position: absolute; inset: 0; border-radius: 18px; background: radial-gradient(circle at 50% 35%, #1c2450, #090c1a 75%); }
+.mythic .relic-bg { background: radial-gradient(circle at 50% 35%, #4a3410, #120c02 75%); }
+.rare .relic-bg { background: radial-gradient(circle at 50% 35%, #0d3b2c, #04110c 75%); }
+.relic-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; }
+.badge { font-size: .7rem; font-weight: 900; letter-spacing: .1em; padding: .25rem .6rem; border-radius: 999px; }
+.badge-mythic { color: #2a1600; background: linear-gradient(90deg, #fff2c4, #ffd66b, #c98a1b, #ffd66b); background-size: 200%; animation: shine 2.5s linear infinite; }
+.badge-rare { color: #03140d; background: #34d399; }
+.badge-common { color: #04101a; background: #9fd8ff; }
+.score { font-family: var(--font-geist-mono); font-weight: 900; font-size: 1.5rem; text-shadow: 0 0 12px var(--ring); }
+.relic-art { position: absolute; left: 8%; right: 8%; top: 13%; aspect-ratio: 1; }
+.relic-meta { position: absolute; left: 12px; right: 12px; bottom: 12px; text-align: center; padding: 8px; border-radius: 12px; background: #0008; border: 1px solid #ffffff1a; }
+.tag { padding: .15rem .45rem; border-radius: 6px; background: #ffffff1a; letter-spacing: .05em; }
+.holo { position: absolute; inset: 0; border-radius: 18px; pointer-events: none; mix-blend-mode: color-dodge; opacity: .35;
+  background: linear-gradient(115deg, transparent 20%, #ff3d5a55 35%, #ffd66b55 45%, #34d39955 55%, #7c5cff55 65%, transparent 80%);
+  background-size: 250% 250%; background-position: var(--px) var(--py); }
+.mythic .holo { opacity: .65; }
+.common .holo { opacity: .18; }
+.glare { position: absolute; inset: 0; border-radius: 18px; pointer-events: none; background: radial-gradient(circle at var(--px) var(--py), #ffffff55, transparent 45%); mix-blend-mode: overlay; }
