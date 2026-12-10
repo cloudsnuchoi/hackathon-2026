@@ -214,3 +214,44 @@ html, body { background: var(--night); }
 .mystery span { font-family: var(--font-display), sans-serif; font-size: 7rem; line-height: 1; color: #ffd23f; text-shadow: 0 0 30px #ff3d9a; animation: gem 2s ease-in-out infinite; }
 .mystery em { font-family: var(--font-display), sans-serif; font-style: normal; letter-spacing: .2em; color: #2de2e6; }
 @media (prefers-reduced-motion: reduce) { .relic.idle, .card-float, .card-reveal, .sweep::after, .lever { animation: none !important; } }
+
+/* ================= VFX pass ================= */
+.shake-s { animation: shakeS .25s linear; }
+.shake-l { animation: shakeL .8s linear; }
+@keyframes shakeS { 25% { transform: translate(3px,-2px); } 50% { transform: translate(-3px,2px); } 75% { transform: translate(2px,1px); } }
+@keyframes shakeL { 10% { transform: translate(-10px,6px) rotate(-.6deg); } 20% { transform: translate(10px,-6px) rotate(.6deg); } 30% { transform: translate(-8px,-4px); } 40% { transform: translate(8px,5px) rotate(.4deg); } 50% { transform: translate(-6px,3px); } 60% { transform: translate(6px,-3px); } 70% { transform: translate(-4px,2px); } 80% { transform: translate(3px,-2px); } 90% { transform: translate(-2px,1px); } }
+.machine.busy { animation: machinehum .12s linear infinite; box-shadow: inset 0 0 24px #000a, 0 0 40px #2de2e6, 0 0 90px #ff3d9a88; }
+.machine.busy .lights { animation-duration: .18s; opacity: 1; }
+@keyframes machinehum { 50% { transform: translateY(1px); } }
+.reel { position: relative; }
+.reel.spin { box-shadow: inset 0 14px 14px #0006, inset 0 -14px 14px #0006, 0 0 16px #2de2e6; }
+.reel.spin::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, #ffffff00 0 8px, #ff3d9a33 8px 10px); animation: streak .1s linear infinite; }
+@keyframes streak { to { background-position: 0 20px; } }
+.reel.land span { display: inline-block; animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes pop { 0% { transform: scale(.4) translateY(-30px); } 100% { transform: none; } }
+.reel.win { animation: reelwin .7s ease-in-out infinite; box-shadow: 0 0 0 3px #ffd23f, 0 0 26px #ffd23f, inset 0 0 12px #ffd23f88; }
+.reel.win span { animation: winbounce .7s ease-in-out infinite; }
+@keyframes reelwin { 50% { box-shadow: 0 0 0 3px #ff3d9a, 0 0 40px #ff3d9a, inset 0 0 12px #ff3d9a88; } }
+@keyframes winbounce { 50% { transform: scale(1.25) rotate(-6deg); } }
+.lever:active:not(:disabled) { animation: none; }
+.lever:disabled { animation: leverbusy .5s linear infinite; filter: none; }
+@keyframes leverbusy { 50% { filter: brightness(1.4) hue-rotate(25deg); } }
+
+.fx { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.fx-flash { position: absolute; inset: 0; animation: fxflash .9s ease-out both; }
+.fx-mythic .fx-flash { background: radial-gradient(circle, #fff 0%, #ffd23f 30%, #ff3d9a 70%, transparent 100%); animation-duration: 1.3s; }
+.fx-rare .fx-flash { background: radial-gradient(circle, #fff 0%, #2de2e6aa 40%, transparent 80%); }
+.fx-common .fx-flash { background: radial-gradient(circle, #ffffff66 0%, transparent 60%); animation-duration: .5s; }
+@keyframes fxflash { from { opacity: .95; } to { opacity: 0; } }
+.fx-rays { position: absolute; left: 50%; top: 40%; width: 220vmax; height: 220vmax; margin: -110vmax; background: repeating-conic-gradient(#ffd23f55 0 8deg, transparent 8deg 20deg); animation: rays 3.6s linear both; mask: radial-gradient(circle, #000 0%, transparent 55%); -webkit-mask: radial-gradient(circle, #000 0%, transparent 55%); }
+@keyframes rays { 0% { transform: rotate(0) scale(.3); opacity: 0; } 15% { opacity: 1; } 80% { opacity: .8; } 100% { transform: rotate(120deg) scale(1); opacity: 0; } }
+.fx-rain span { position: absolute; top: -12%; animation: fxrain linear both; filter: drop-shadow(0 0 8px #ffd23f); }
+@keyframes fxrain { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(125vh) rotate(540deg); opacity: 0; } }
+.fx-banner { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-family: var(--font-display), Impact, sans-serif; font-style: italic; font-size: clamp(3.5rem, 16vw, 11rem); line-height: .9; color: #fff;
+  -webkit-text-stroke: 2px #1a0b2e; text-shadow: 0 0 30px #ff3d9a, 5px 6px 0 #ff3d9a, 10px 12px 0 #7b2ff7; animation: banner 2.6s cubic-bezier(.2,1.4,.4,1) both; }
+.fx-mythic .fx-banner { background: linear-gradient(180deg, #fff, #ffd23f 50%, #ff9a3d); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px #fff; text-shadow: none; filter: drop-shadow(5px 6px 0 #ff3d9a) drop-shadow(0 0 40px #ffd23f); }
+.fx-rare .fx-banner { font-size: clamp(2.5rem, 11vw, 7rem); text-shadow: 0 0 30px #2de2e6, 4px 5px 0 #2de2e6, 8px 10px 0 #7b2ff7; animation-duration: 1.8s; }
+.fx-banner small { display: block; font-size: .16em; letter-spacing: .35em; font-style: normal; -webkit-text-stroke: 0; color: #fff; text-shadow: 0 0 10px #ff3d9a; margin-top: .6em; }
+@keyframes banner { 0% { transform: scale(4) rotate(-8deg); opacity: 0; } 18% { transform: scale(1) rotate(-4deg); opacity: 1; } 28% { transform: scale(1.12) rotate(-4deg); } 38%, 78% { transform: scale(1) rotate(-4deg); opacity: 1; } 100% { transform: scale(.6) rotate(-4deg) translateY(-80px); opacity: 0; } }
+.fx-banner small { white-space: nowrap; }
+@media (max-width: 640px) { .fx-banner small { font-size: .7rem; letter-spacing: .25em; } }

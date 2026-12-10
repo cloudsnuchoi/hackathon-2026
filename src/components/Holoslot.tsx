@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase";
 import { AURAS, COUNTRIES, MATERIALS, SYMBOLS, type Card } from "@/lib/types";
 import RelicCard from "./RelicCard";
 import Music from "./Music";
+import { sfx } from "@/lib/sfx";
 
 const T = "hk_relic_cards";
 
@@ -22,6 +23,9 @@ export default function Holoslot() {
   const [toast, setToast] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [shake, setShake] = useState("");
+  const [fx, setFx] = useState<{ key: number; rarity: Card["rarity"]; rain: { e: string; l: number; s: number; d: number; t: number }[] } | null>(null);
+  const bump = (k: string, ms: number) => { setShake(k); setTimeout(() => setShake(""), ms); };
 
   const loadBoard = useCallback(async () => {
     const { data } = await supabase.from(T).select("*").order("score", { ascending: false }).order("created_at", { ascending: false }).limit(30);
@@ -51,8 +55,10 @@ export default function Holoslot() {
     if (busy) return;
     const n = name.trim() || "Anonymous Elf";
     localStorage.setItem("hk_name", n);
-    setBusy(true); setErr(null); setSpinning([true, true, true]);
-    const ticker = setInterval(() => setReels((r) => r.map((v, i) => (spinRef.current[i] ? SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)] : v))), 70);
+    setBusy(true); setErr(null); setSpinning([true, true, true]); setFx(null);
+    sfx.lever(); bump("shake-s", 260);
+    let tk = 0;
+    const ticker = setInterval(() => { sfx.tick(tk++); setReels((r) => r.map((v, i) => (spinRef.current[i] ? SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)] : v))); }, 70);
     spinRef.current = [true, true, true];
     const started = Date.now();
     const { data, error } = await supabase.rpc("hk_pull_slot", { p_name: n, p_country: country, p_material: material, p_aura: aura });
@@ -68,7 +74,14 @@ export default function Holoslot() {
       spinRef.current[i] = false;
       setReels((r) => r.map((v, k) => (k === i ? c.reels[i] : v)));
       setSpinning((s) => s.map((v, k) => (k === i ? false : v)));
+      sfx.stop(i); bump("shake-s", 260);
     }
+    sfx.win(c.rarity);
+    const pool = c.rarity === "MYTHIC" ? ["💎", "⭐", "🎁", "🎄", "🪙", "✨", ...c.reels] : c.rarity === "RARE" ? ["✨", "⭐", "❄️"] : ["❄️"];
+    const count = c.rarity === "MYTHIC" ? 70 : c.rarity === "RARE" ? 26 : 8;
+    setFx({ key: Date.now(), rarity: c.rarity, rain: Array.from({ length: count }, () => ({ e: pool[Math.floor(Math.random() * pool.length)], l: Math.random() * 100, s: 1.2 + Math.random() * 2, d: Math.random() * 1.2, t: 1.6 + Math.random() * 1.8 })) });
+    if (c.rarity === "MYTHIC") bump("shake-l", 800);
+    setTimeout(() => setFx((f) => (f && f.rain.length === count ? null : f)), 4200);
     clearInterval(ticker);
     setCard(c); setBusy(false);
     setBoard((b) => [c, ...b.filter((x) => x.id !== c.id)].sort((a, z) => z.score - a.score).slice(0, 30));
@@ -78,6 +91,7 @@ export default function Holoslot() {
   const spinRef = useRef([false, false, false]);
 
   const pick = (c: Card) => {
+    sfx.click();
     setCard(c);
     window.history.replaceState(null, "", `/?card=${c.id}`);
     if (window.innerWidth < 1024) stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -86,7 +100,15 @@ export default function Holoslot() {
   const result = card && !busy ? card.rarity : null;
 
   return (
-    <div className="relative z-10 min-h-screen px-3 py-4 sm:px-6">
+    <div className={`relative z-10 min-h-screen px-3 py-4 sm:px-6 ${shake}`}>
+      {fx && (
+        <div key={fx.key} className={`fx fx-${fx.rarity.toLowerCase()}`}>
+          <div className="fx-flash" />
+          {fx.rarity === "MYTHIC" && <div className="fx-rays" />}
+          <div className="fx-rain">{fx.rain.map((r, i) => <span key={i} style={{ left: `${r.l}%`, fontSize: `${r.s}rem`, animationDelay: `${r.d}s`, animationDuration: `${r.t}s` }}>{r.e}</span>)}</div>
+          {fx.rarity !== "COMMON" && <div className="fx-banner">{fx.rarity === "MYTHIC" ? "JACKPOT!" : "RARE PULL!"}<small>{fx.rarity === "MYTHIC" ? "MYTHIC RELIC MINTED" : "nice one"}</small></div>}
+        </div>
+      )}
       <header className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h1 className="title text-5xl sm:text-7xl">HOLOSLOT</h1>
@@ -119,16 +141,16 @@ export default function Holoslot() {
           </label>
           <div>
             <div className="text-xs font-semibold opacity-80 mb-1">Material</div>
-            <div className="flex gap-1.5">{MATERIALS.map((m) => <button key={m} onClick={() => setMaterial(m)} className={`pill ${material === m ? "pill-on" : ""}`}>{m}</button>)}</div>
+            <div className="flex gap-1.5">{MATERIALS.map((m) => <button key={m} onClick={() => { sfx.click(); setMaterial(m); }} className={`pill ${material === m ? "pill-on" : ""}`}>{m}</button>)}</div>
           </div>
           <div>
             <div className="text-xs font-semibold opacity-80 mb-1">Aura</div>
-            <div className="flex gap-1.5">{AURAS.map((a) => <button key={a} onClick={() => setAura(a)} className={`pill ${aura === a ? "pill-on" : ""}`}>{a}</button>)}</div>
+            <div className="flex gap-1.5">{AURAS.map((a) => <button key={a} onClick={() => { sfx.click(); setAura(a); }} className={`pill ${aura === a ? "pill-on" : ""}`}>{a}</button>)}</div>
           </div>
-          <div className={`machine ${result ? "res-" + result.toLowerCase() : ""}`}>
+          <div className={`machine ${busy ? "busy" : ""} ${result ? "res-" + result.toLowerCase() : ""}`}>
             <div className="lights" />
             <div className="flex justify-center gap-2">
-              {reels.map((s, i) => <div key={i} className={`reel ${spinning[i] ? "spin" : "land"}`}>{s}</div>)}
+              {reels.map((s, i) => <div key={i} className={`reel ${spinning[i] ? "spin" : "land"} ${result && !spinning[i] && reels.filter((x) => x === s).length > 1 ? "win" : ""}`}><span>{s}</span></div>)}
             </div>
             {result && <div className="result-text">{result === "MYTHIC" ? "🎉 JACKPOT! MYTHIC" : result === "RARE" ? "✨ RARE PULL" : "❄️ COMMON"}</div>}
           </div>
