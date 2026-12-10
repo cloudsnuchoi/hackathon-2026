@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Card } from "@/lib/types";
 
 const MAT = {
@@ -46,9 +46,11 @@ function Objet({ card }: { card: Card }) {
         </linearGradient>
         <filter id={`gl${id}`}><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       </defs>
-      <circle cx="100" cy="100" r="95" fill={`url(#bg${id})`} />
+      <circle cx="100" cy="100" r="95" fill={`url(#bg${id})`}><animate attributeName="r" values="88;97;88" dur="4s" repeatCount="indefinite" /></circle>
       {Array.from({ length: 14 }, (_, i) => (
-        <circle key={i} cx={20 + r() * 160} cy={20 + r() * 160} r={0.6 + r() * 1.6} fill="#fff" opacity={0.4 + r() * 0.6} />
+        <circle key={i} cx={20 + r() * 160} cy={20 + r() * 160} r={0.8 + r() * 2} fill="#fff">
+          <animate attributeName="opacity" values="0.1;1;0.1" dur={`${1.2 + r() * 2.5}s`} begin={`${-r() * 3}s`} repeatCount="indefinite" />
+        </circle>
       ))}
       <g filter={`url(#gl${id})`}>
         {Array.from({ length: layers }, (_, L) => {
@@ -56,6 +58,7 @@ function Objet({ card }: { card: Card }) {
           const rot = r() * Math.PI;
           return (
             <g key={L} opacity={1 - L * 0.12}>
+              <animateTransform attributeName="transform" type="rotate" from={`${L % 2 ? 360 : 0} 100 100`} to={`${L % 2 ? 0 : 360} 100 100`} dur={`${18 + L * 9}s`} repeatCount="indefinite" />
               <polygon points={star(R, R * (0.38 + r() * 0.2), rot)} fill={`url(#m${id})`} stroke={L % 2 ? g1 : m.c} strokeWidth="1" opacity={0.85} />
               {Array.from({ length: points }, (_, k) => {
                 const a = (Math.PI * 2 * k) / points + rot;
@@ -64,8 +67,8 @@ function Objet({ card }: { card: Card }) {
             </g>
           );
         })}
-        <polygon points="100,70 118,100 100,130 82,100" fill={m.c} opacity="0.9" />
-        <polygon points="100,70 118,100 100,100" fill={g1} opacity="0.5" />
+        <g className="gem"><polygon points="100,70 118,100 100,130 82,100" fill={m.c} opacity="0.9" />
+        <polygon points="100,70 118,100 100,100" fill={g1} opacity="0.5" /></g>
       </g>
     </svg>
   );
@@ -75,11 +78,26 @@ export default function RelicCard({ card }: { card: Card }) {
   const ref = useRef<HTMLDivElement>(null);
   const [t, setT] = useState({ rx: 0, ry: 0, px: 50, py: 50 });
   const [copied, setCopied] = useState(false);
+  const [active, setActive] = useState(false);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now(); let raf = 0;
+    const tick = (t: number) => { const k = Math.min(1, (t - t0 - 500) / 900); setShown(Math.round(card.score * Math.max(0, 1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [card.score]);
+  const confetti = useMemo(() => {
+    if (card.rarity === "COMMON") return [];
+    const r = rng(card.seed + 7); const n = card.rarity === "MYTHIC" ? 46 : 20;
+    const cols = ["#ffd23f", "#ff3d9a", "#2de2e6", "#fff", "#ff9a3d"];
+    return Array.from({ length: n }, (_, i) => ({ i, a: r() * Math.PI * 2, d: 120 + r() * 220, c: cols[Math.floor(r() * cols.length)], s: 5 + r() * 7, t: 0.9 + r() * 0.9 }));
+  }, [card.seed, card.rarity]);
   const move = (e: React.PointerEvent) => {
     const el = ref.current; if (!el) return;
     const b = el.getBoundingClientRect();
     const px = ((e.clientX - b.left) / b.width) * 100;
     const py = ((e.clientY - b.top) / b.height) * 100;
+    setActive(true);
     setT({ rx: -(py - 50) / 2.5, ry: (px - 50) / 2.5, px, py });
   };
   const rar = RAR[card.rarity];
@@ -90,12 +108,15 @@ export default function RelicCard({ card }: { card: Card }) {
   };
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="card-persp" onPointerMove={move} onPointerLeave={() => setT({ rx: 0, ry: 0, px: 50, py: 50 })} style={{ touchAction: "none" }}>
-        <div ref={ref} className={`relic ${card.rarity.toLowerCase()}`} style={{ transform: `rotateX(${t.rx}deg) rotateY(${t.ry}deg)`, ["--px" as string]: `${t.px}%`, ["--py" as string]: `${t.py}%`, ["--ring" as string]: rar.ring }}>
+      <div className="card-persp" onPointerMove={move} onPointerLeave={() => { setActive(false); setT({ rx: 0, ry: 0, px: 50, py: 50 }); }} onPointerUp={(e) => e.pointerType !== "mouse" && setActive(false)} style={{ touchAction: "none" }}>
+        <div className="confetti">{confetti.map((c) => <span key={c.i} style={{ background: c.c, width: c.s, height: c.s * 0.6, animationDuration: `${c.t}s`, ["--tx" as string]: `${Math.cos(c.a) * c.d}px`, ["--ty" as string]: `${Math.sin(c.a) * c.d}px` }} />)}</div>
+        <div className="card-float"><div className="card-reveal">
+        <div className={`aura-ring ${card.rarity.toLowerCase()}`} />
+        <div ref={ref} className={`relic ${card.rarity.toLowerCase()} ${active ? "" : "idle"}`} style={{ transform: active ? `rotateX(${t.rx}deg) rotateY(${t.ry}deg)` : undefined, ["--px" as string]: `${t.px}%`, ["--py" as string]: `${t.py}%`, ["--ring" as string]: rar.ring }}>
           <div className="relic-bg" />
           <div className="relic-top" style={{ transform: "translateZ(40px)" }}>
             <span className={`badge ${rar.cls}`}>{rar.label}</span>
-            <span className="score">{card.score}</span>
+            <span className="score">{shown}</span>
           </div>
           <div className="relic-art" style={{ transform: "translateZ(70px)" }}><Objet card={card} /></div>
           <div className="relic-meta" style={{ transform: "translateZ(30px)" }}>
@@ -108,8 +129,11 @@ export default function RelicCard({ card }: { card: Card }) {
           </div>
           <div className="holo" />
           <div className="glare" />
+          <div className="sweep" />
         </div>
+        </div></div>
       </div>
+      <p className="text-[11px] opacity-70 -mt-1">👆 Drag / move over the card to tilt it</p>
       <button onClick={share} className="glass rounded-full px-4 py-2 text-sm font-semibold hover:brightness-125">
         {copied ? "✅ Link copied!" : "🔗 Copy Share Link"}
       </button>

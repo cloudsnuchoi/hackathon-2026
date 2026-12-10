@@ -100,6 +100,13 @@ export default function Holoslot() {
 
       {toast && <div className="toast">{toast}</div>}
 
+      <ol className="steps">
+        <li><b>1</b><span>Pick your name &amp; traits</span></li>
+        <li><b>2</b><span>Pull the lever 🎰</span></li>
+        <li><b>3</b><span>Tilt &amp; share your relic card</span></li>
+        <li><b>4</b><span>Climb the live board 🏆</span></li>
+      </ol>
+
       <main className="grid gap-4 lg:grid-cols-[340px_1fr_340px] items-start">
         <section className="glass panel p-4 space-y-3">
           <label className="block text-xs font-semibold opacity-80">Player Name
@@ -127,15 +134,18 @@ export default function Holoslot() {
           </div>
           <button onClick={pull} disabled={busy} className="lever">{busy ? "SPINNING..." : "PULL LEVER 🎰"}</button>
           {err && <p className="text-xs text-red-300">{err}</p>}
-          <p className="text-[11px] opacity-60 text-center">3 match = MYTHIC · 2 match = RARE · free spins forever</p>
+          <div className="odds">
+            <span className="r-mythic">🎄🎄🎄 MYTHIC<br /><b>900–999</b></span>
+            <span className="r-rare">🎄🎄⭐ RARE<br /><b>500–799</b></span>
+            <span className="r-common">🎄⭐🎁 COMMON<br /><b>100–499</b></span>
+          </div>
         </section>
 
-        <section ref={stageRef} className="flex justify-center py-2">
+        <section ref={stageRef} className="stage flex justify-center items-center py-2">
           {card ? <RelicCard key={card.id} card={card} /> : (
-            <div className="glass panel p-8 text-center max-w-xs">
-              <div className="text-6xl mb-3">🎁</div>
-              <p className="font-semibold">Pull the lever to mint your holographic Christmas relic.</p>
-              <p className="text-xs opacity-70 mt-2">Tilt it, share it, climb the global board.</p>
+            <div className="flex flex-col items-center gap-3">
+              <div className="card-float"><div className="mystery"><span>?</span><em>YOUR RELIC</em></div></div>
+              <p className="glass rounded-full px-4 py-2 text-sm font-semibold text-center">Pull the lever to reveal your holographic relic ✨</p>
             </div>
           )}
         </section>
