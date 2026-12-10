@@ -9,8 +9,11 @@ export type Card = {
   score: number;
   seed: number;
   created_at: string;
+  gifts?: number;
 };
 export const SYMBOLS = ["🎄", "⚡", "⭐", "💎", "❄️", "🎁"];
 export const COUNTRIES = ["🇰🇷 Seoul", "🇯🇵 Tokyo", "🇺🇸 SF", "🇬🇧 London", "🇸🇬 Singapore", "🇩🇪 Berlin", "🌍 Global"];
 export const MATERIALS = ["Crystal", "Gold", "Obsidian"] as const;
 export const AURAS = ["Aurora", "Crimson", "Frost"] as const;
+
+export type City = { country: string; pulls: number; mythics: number; total: number; best: number };

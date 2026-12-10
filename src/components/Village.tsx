@@ -41,6 +41,12 @@ export default function Village() {
     return () => clearInterval(t);
   }, []);
 
+  const [names, setNames] = useState<string[]>([]);
+  useEffect(() => {
+    const h = (e: Event) => setNames((e as CustomEvent<string[]>).detail ?? []);
+    window.addEventListener("hk-names", h);
+    return () => window.removeEventListener("hk-names", h);
+  }, []);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   useEffect(() => {
     const mm = (e: PointerEvent) => setTilt({ x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 });
@@ -73,8 +79,9 @@ export default function Village() {
               <i className="shadow" />
             </div>
           ))}
-          {npcs.map((n) => (
+          {npcs.map((n, ni) => (
             <div key={n.id} className="sprite npc" style={{ left: `${n.x}%`, top: `${n.y}%`, transition: `left ${n.dur}s linear, top ${n.dur}s linear`, transform: `${up} translateY(-40%)` }}>
+              {names[ni] && <b className="npc-name">{names[ni]}</b>}
               <span className="walk" style={{ display: "inline-block", transform: n.flip ? "scaleX(-1)" : undefined }}>{n.e}</span>
               <i className="shadow" />
             </div>

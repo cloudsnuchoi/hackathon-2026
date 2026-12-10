@@ -74,7 +74,7 @@ function Objet({ card }: { card: Card }) {
   );
 }
 
-export default function RelicCard({ card }: { card: Card }) {
+export default function RelicCard({ card, onGift, gifted }: { card: Card; onGift?: () => void; gifted?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [t, setT] = useState({ rx: 0, ry: 0, px: 50, py: 50 });
   const [copied, setCopied] = useState(false);
@@ -134,9 +134,14 @@ export default function RelicCard({ card }: { card: Card }) {
         </div></div>
       </div>
       <p className="text-[11px] opacity-70 -mt-1">👆 Drag / move over the card to tilt it</p>
-      <button onClick={share} className="glass rounded-full px-4 py-2 text-sm font-semibold hover:brightness-125">
-        {copied ? "✅ Link copied!" : "🔗 Copy Share Link"}
-      </button>
+      <div className="flex gap-2">
+        <button onClick={onGift} disabled={gifted} className={`glass gift-btn rounded-full px-4 py-2 text-sm font-semibold hover:brightness-125 ${gifted ? "gifted" : ""}`}>
+          🎁 {gifted ? "Gift sent" : "Send gift"} <b>{card.gifts ?? 0}</b>
+        </button>
+        <button onClick={share} className="glass rounded-full px-4 py-2 text-sm font-semibold hover:brightness-125">
+          {copied ? "✅ Copied!" : "🔗 Share"}
+        </button>
+      </div>
     </div>
   );
 }
